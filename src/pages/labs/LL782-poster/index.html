@@ -200,7 +200,14 @@ y: <span id="y">...</span>
         return n / interactiveArea.offsetHeight;
       }
 
-      let detailsVisible = true;
+      const overlayParam = new URLSearchParams(window.location.search).get(
+        "overlay",
+      );
+      let detailsVisible = overlayParam !== "off";
+      if (!detailsVisible) {
+        document.body.classList.add("hide-details");
+      }
+
       const detailsToggle = document.getElementById("detailsToggle");
       detailsToggle.addEventListener("click", toggleDetails);
 
