@@ -1,0 +1,93 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+/**
+ * Art-directed `<picture>` for notes: different crops/themes by viewport and
+ * `prefers-color-scheme`. Astro’s built-in `Picture` only switches formats;
+ * use this when sources differ (narrow/wide, light/dark).
+ *
+ * Pass `default` only for a single optimized image. Add `narrowDark`, `wideLight`,
+ * or `wideDark` when art direction needs extra `<source>` elements.
+ *
+ * @see https://docs.astro.build/en/recipes/build-custom-img-component/
+ */
+interface Props {
+  default: ImageMetadata;
+  narrowLight?: ImageMetadata;
+  narrowDark?: ImageMetadata;
+  wideLight?: ImageMetadata;
+  wideDark?: ImageMetadata;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  default: defaultSrc,
+  narrowDark,
+  wideLight,
+  wideDark,
+  alt,
+  widths = [640, 960, 1280],
+  sizes = "(min-width: 36rem) 36rem, calc(100vw - 2rem)",
+  class: className,
+} = Astro.props;
+
+const optimize = (src: ImageMetadata) =>
+  getImage({ src, widths, format: "webp" });
+
+const differsFromDefault = (src: ImageMetadata) => src.src !== defaultSrc.src;
+
+const showWideDark = wideDark != null && differsFromDefault(wideDark);
+const showWideLight = wideLight != null && differsFromDefault(wideLight);
+const showNarrowDark = narrowDark != null && differsFromDefault(narrowDark);
+
+const defaultImg = await optimize(defaultSrc);
+
+const [wideDarkImg, wideLightImg, narrowDarkImg] = await Promise.all([
+  showWideDark ? optimize(wideDark!) : Promise.resolve(null),
+  showWideLight ? optimize(wideLight!) : Promise.resolve(null),
+  showNarrowDark ? optimize(narrowDark!) : Promise.resolve(null),
+]);
+
+const wideViewport = "(min-width: 36rem)";
+---
+
+<picture class={className}>
+  {showWideDark && wideDarkImg && (
+    <source
+      media={`${wideViewport} and (prefers-color-scheme: dark)`}
+      srcset={wideDarkImg.srcSet.attribute}
+      sizes={sizes}
+      type="image/webp"
+    />
+  )}
+  {showWideLight && wideLightImg && (
+    <source
+      media={wideViewport}
+      srcset={wideLightImg.srcSet.attribute}
+      sizes={sizes}
+      type="image/webp"
+    />
+  )}
+  {showNarrowDark && narrowDarkImg && (
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset={narrowDarkImg.srcSet.attribute}
+      sizes={sizes}
+      type="image/webp"
+    />
+  )}
+  <img
+    src={defaultImg.src}
+    srcset={defaultImg.srcSet.attribute}
+    sizes={sizes}
+    alt={alt}
+    width={defaultImg.attributes.width}
+    height={defaultImg.attributes.height}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>

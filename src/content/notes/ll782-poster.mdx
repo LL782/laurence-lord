@@ -7,6 +7,12 @@ imageAlt: "A screenshot of a primitive three dimensional scene lit with pink and
 imageAnchor: "/labs/LL782-poster/"
 ---
 
+import defaultScreenshot from "./ll782-poster__screenshot--default.png";
+import narrowDark from "./ll782-poster__screenshot--narrow-dark.png";
+import narrowLight from "./ll782-poster__screenshot--narrow-light.png";
+import wideDark from "./ll782-poster__screenshot--wide-dark.png";
+import wideLight from "./ll782-poster__screenshot--wide-light.png";
+
 ## Lab notes
 
 The experiment: [An interactive image montage using JS, CSS and HTML](/labs/LL782-poster/)
@@ -22,6 +28,18 @@ The experiment: [An interactive image montage using JS, CSS and HTML](/labs/LL78
 1. HTML and CSS rather Photoshop
 1. Mask over JPG, CSS to pixel push
 1. Screenshot at 1200 x 630px to generate `og:image`
+
+<figure>
+  <Picture
+    default={defaultScreenshot}
+    narrowLight={narrowLight}
+    narrowDark={narrowDark}
+    wideLight={wideLight}
+    wideDark={wideDark}
+    alt="Screenshot of capturing image using dev tools"
+  />
+  <figcaption>Capturing the image using devtools</figcaption>
+</figure>
 
 #### Theme 2: 3D CSS
 

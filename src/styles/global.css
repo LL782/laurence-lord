@@ -326,6 +326,24 @@ pre > code {
   max-width: 36rem;
 }
 
+.body-copy figure {
+  margin: 2rem 0;
+}
+
+.body-copy figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.body-copy figcaption {
+  color: var(--detail);
+  font-family: var(--font-mono);
+  font-size: var(--gnome);
+  line-height: var(--gnome-lh);
+  margin-top: 0.5rem;
+}
+
 .home-hero-image {
   width: 100%;
   height: auto;

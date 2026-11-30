@@ -8,6 +8,12 @@ imageLink: /
 title: "The test page"
 ---
 
+import defaultScreenshot from "./ll782-poster__screenshot--default.png";
+import narrowDark from "./ll782-poster__screenshot--narrow-dark.png";
+import narrowLight from "./ll782-poster__screenshot--narrow-light.png";
+import wideDark from "./ll782-poster__screenshot--wide-dark.png";
+import wideLight from "./ll782-poster__screenshot--wide-light.png";
+
 I don't currently have ~~any~~ <a href="#many-checks">many</a> automated checks on this website. Not something I'm boasting aboutbut a reality I'm willing to accept. I wanted to get up and running quickly when I started and I haven't incurred any interest on the debt so I leave it.
 
 For now I perform an unscripted manual check quite naturally: I look at the live site after I've made changes to it. On this page I have one example of each features the website has – metadata, an image and an after thought, one of each of my MDX components, rich markdown and code snippets.
@@ -26,8 +32,8 @@ For now I perform an unscripted manual check quite naturally: I look at the live
     feature and forgot to include it here?** <br />
     Agents follow
     <code>.cursor/skills/test-content/SKILL.md</code> (or
-    <code>/test-content</code>) so a notes feature is not done until an
-    example is here.
+    <code>/test-content</code>) so a notes feature is not done until an example
+    is here.
     <Emoji label="robot face">🤖</Emoji>
   </li>
   <li>
@@ -82,6 +88,39 @@ This article explores how to take data within a WebGL project, and project it in
   <Emoji label="positive checkmark">✅</Emoji> My Emoji component adds
   accessibility attributes around an emoji
 </p>
+
+##### Images
+
+```jsx
+<figure>
+  <Picture
+    default={defaultScreenshot}
+    narrowLight={narrowLight}
+    narrowDark={narrowDark}
+    wideLight={wideLight}
+    wideDark={wideDark}
+    alt="Screenshot of capturing an image using dev tools"
+  />
+  <figcaption>This is an example image</figcaption>
+</figure>
+```
+
+Images in the post body should have a caption. Prefer `<Picture>` when you have
+narrow/wide or light/dark alternatives — pass `default` for the fallback `<img>`,
+then only the variants that differ (`narrowDark`, `wideLight`, `wideDark`). A
+single `<Image>` is fine when there is only one asset.
+
+<figure>
+  <Picture
+    default={defaultScreenshot}
+    narrowLight={narrowLight}
+    narrowDark={narrowDark}
+    wideLight={wideLight}
+    wideDark={wideDark}
+    alt="Screenshot of capturing an image using dev tools"
+  />
+  <figcaption>This is an example image</figcaption>
+</figure>
 
 ##### Link
 
