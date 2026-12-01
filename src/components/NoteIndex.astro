@@ -11,30 +11,33 @@ const { notes, labels } = Astro.props;
 ---
 
 <ol class="note-index">
-  {
-    notes.map((note) => {
-      const date = note.data.date.toISOString().slice(0, 10);
-      const label = labels.get(note.slug);
-      const chevron = label === "up" || label === "down" ? label : null;
-      return (
-        <li class="note-index__item">
-          <a class="note-index__link" href={`/notes/${note.slug}/`}>
-            <span class="note-index__number" aria-hidden="true">
-              {chevron ? (
-                <Chevron direction={chevron} class="note-index__chevron" />
-              ) : (
-                label
-              )}
-            </span>
-            <span class="note-index__body">
-              <span class="note-index__title">{note.data.title}</span>
-              <time class="note-meta" datetime={date}>
-                {date}
-              </time>
-            </span>
-          </a>
-        </li>
-      );
-    })
-  }
+  {notes.map((note) => {
+    const date = note.data.date.toISOString().slice(0, 10);
+    const label = labels.get(note.slug);
+    const chevron = label === "up" || label === "down" ? label : null;
+    const description = note.data.linkDescription
+      ? ` // ${note.data.linkDescription}`
+      : "";
+
+    return (
+      <li class="note-index__item">
+        <a class="note-index__link" href={`/notes/${note.slug}/`}>
+          <span class="note-index__number" aria-hidden="true">
+            {chevron ? (
+              <Chevron direction={chevron} class="note-index__chevron" />
+            ) : (
+              label
+            )}
+          </span>
+          <span class="note-index__body">
+            <span class="note-index__title">{note.data.title}</span>
+            <time class="note-meta" datetime={date}>
+              {date}
+              {description}
+            </time>
+          </span>
+        </a>
+      </li>
+    );
+  })}
 </ol>

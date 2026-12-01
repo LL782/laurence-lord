@@ -7,6 +7,7 @@ const notes = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       description: z.string().optional(),
+      linkDescription: z.string().optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
       imageLink: z.string().optional(),
