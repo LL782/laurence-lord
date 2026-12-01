@@ -26,6 +26,7 @@ interface Props {
 
 const {
   default: defaultSrc,
+  narrowLight,
   narrowDark,
   wideLight,
   wideDark,
@@ -43,14 +44,17 @@ const differsFromDefault = (src: ImageMetadata) => src.src !== defaultSrc.src;
 const showWideDark = wideDark != null && differsFromDefault(wideDark);
 const showWideLight = wideLight != null && differsFromDefault(wideLight);
 const showNarrowDark = narrowDark != null && differsFromDefault(narrowDark);
+const showNarrowLight = narrowLight != null && differsFromDefault(narrowLight);
 
 const defaultImg = await optimize(defaultSrc);
 
-const [wideDarkImg, wideLightImg, narrowDarkImg] = await Promise.all([
-  showWideDark ? optimize(wideDark!) : Promise.resolve(null),
-  showWideLight ? optimize(wideLight!) : Promise.resolve(null),
-  showNarrowDark ? optimize(narrowDark!) : Promise.resolve(null),
-]);
+const [wideDarkImg, wideLightImg, narrowDarkImg, narrowLightImg] =
+  await Promise.all([
+    showWideDark ? optimize(wideDark) : Promise.resolve(null),
+    showWideLight ? optimize(wideLight) : Promise.resolve(null),
+    showNarrowDark ? optimize(narrowDark) : Promise.resolve(null),
+    showNarrowLight ? optimize(narrowLight) : Promise.resolve(null),
+  ]);
 
 const wideViewport = "(min-width: 36rem)";
 ---
@@ -76,6 +80,14 @@ const wideViewport = "(min-width: 36rem)";
     <source
       media="(prefers-color-scheme: dark)"
       srcset={narrowDarkImg.srcSet.attribute}
+      sizes={sizes}
+      type="image/webp"
+    />
+  )}
+  {showNarrowLight && narrowLightImg && (
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset={narrowLightImg.srcSet.attribute}
       sizes={sizes}
       type="image/webp"
     />
