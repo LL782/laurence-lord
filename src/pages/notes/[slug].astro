@@ -68,29 +68,9 @@ const seoImage = image
       </p>
       <h1>{title}</h1>
     </header>
-    {
-      image &&
-        (imageLink ? (
-          <a href={imageLink}>
-            <Image
-              class="note-hero-image"
-              src={image}
-              alt={imageAlt || title}
-              widths={[640, 960, 1200]}
-              sizes="(max-width: 764px) 100vw, 764px"
-            />
-          </a>
-        ) : imageAnchor ? (
-          <a href={imageAnchor}>
-            <Image
-              class="note-hero-image"
-              src={image}
-              alt={imageAlt || title}
-              widths={[640, 960, 1200]}
-              sizes="(max-width: 764px) 100vw, 764px"
-            />
-          </a>
-        ) : (
+    {image &&
+      (imageLink ? (
+        <a href={imageLink}>
           <Image
             class="note-hero-image"
             src={image}
@@ -98,8 +78,26 @@ const seoImage = image
             widths={[640, 960, 1200]}
             sizes="(max-width: 764px) 100vw, 764px"
           />
-        ))
-    }
+        </a>
+      ) : imageAnchor ? (
+        <a href={imageAnchor}>
+          <Image
+            class="note-hero-image"
+            src={image}
+            alt={imageAlt || title}
+            widths={[640, 960, 1200]}
+            sizes="(max-width: 764px) 100vw, 764px"
+          />
+        </a>
+      ) : (
+        <Image
+          class="note-hero-image"
+          src={image}
+          alt={imageAlt || title}
+          widths={[640, 960, 1200]}
+          sizes="(max-width: 764px) 100vw, 764px"
+        />
+      ))}
     <section class="body-copy">
       <Content
         components={{
@@ -113,24 +111,20 @@ const seoImage = image
         }}
       />
     </section>
-    {
-      afterthoughts && (
-        <aside>
-          <h2>Afterthoughts</h2>
-          <p>{afterthoughts}</p>
-        </aside>
-      )
-    }
+    {afterthoughts && (
+      <aside>
+        <h2>Afterthoughts</h2>
+        <p>{afterthoughts}</p>
+      </aside>
+    )}
   </article>
 
-  {
-    relatedNotes.length > 0 && (
-      <section class="related-notes" aria-labelledby="related-notes-heading">
-        <h2 class="section-label" id="related-notes-heading">
-          More notes
-        </h2>
-        <NoteIndex notes={relatedNotes} labels={labels} />
-      </section>
-    )
-  }
+  {relatedNotes.length > 0 && (
+    <section class="related-notes" aria-labelledby="related-notes-heading">
+      <h2 class="section-label" id="related-notes-heading">
+        Other notes
+      </h2>
+      <NoteIndex notes={relatedNotes} labels={labels} />
+    </section>
+  )}
 </BaseLayout>
