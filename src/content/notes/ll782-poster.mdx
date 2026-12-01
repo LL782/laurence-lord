@@ -15,18 +15,20 @@ import wideLight from "./ll782-poster__screenshot--wide-light.png";
 
 ## Lab notes
 
-The experiment: [An interactive image montage using JS, CSS and HTML](/labs/LL782-poster/)
+The lab: [An interactive image montage using JS, CSS and HTML](/labs/LL782-poster/)
 
-1. Follow the link above
-1. Move you mouse or tap around
-1. Enjoy the tilting and stretching
+**The basic idea:** Use a browser and web technologies rather than a graphics program to generate a quick `og:image`.
+In this example I took two of my existing brand images and used one as a mask over the other. I use this a the poster image for sharing links to the site.
 
-### Dev notes:
+**Side quest:** Afterwards, I had a play around with the `perspective` property and added some JS to connect the mouse
+(or screen-tap) position to variables effecting the CSS.
+
+### Read on for details:
 
 #### Theme 1: build in the browser
 
-1. HTML and CSS rather Photoshop
-1. Mask over JPG, CSS to pixel push
+1. HTML and CSS rather than Photoshop
+1. Mask over JPG. Pixdel push with CSS
 1. Screenshot at 1200 x 630px to generate `og:image`
 
 <figure>
@@ -50,7 +52,7 @@ The experiment: [An interactive image montage using JS, CSS and HTML](/labs/LL78
 <figure>
   <EmbedFrame src="/labs/LL782-poster/?overlay=off" />
   <figcaption>
-    Move the mouse or tap around to tilt the poster
+    Tap here to see the effects of the perspective attribute
   </figcaption>
 </figure>
 
@@ -64,9 +66,7 @@ The experiment: [An interactive image montage using JS, CSS and HTML](/labs/LL78
 
 <figure>
   <EmbedFrame src="/labs/LL782-poster/?overlay=on" />
-  <figcaption>
-  Overlay on: x and y values update as you move the pointer (use Toggle overlay to hide)
-  </figcaption>
+  <figcaption>X and Y values update as you move the cursor</figcaption>
 </figure>
 
 ### Further details
