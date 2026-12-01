@@ -12,7 +12,7 @@ const notes = sortNotesNewestFirst(listedNotes(await getCollection("notes")));
 const labels = new Map(
   [...noteIndexNumbers(notes)].map(([slug, number]) => [
     slug,
-    String(number).padStart(2, "0"),
+    `#${String(number).padStart(2, "0")}`,
   ]),
 );
 ---
