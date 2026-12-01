@@ -131,6 +131,9 @@
       body.hide-details .toggle:hover {
         opacity: 1;
       }
+      body.demo .toggle,body.demo nav {
+        display: none;
+      }
     </style>
     <div class="container">
       <div class="art">
@@ -140,9 +143,8 @@
     </div>
     <div class="interactive-zone" id="interactiveArea"></div>
     <pre class="mouse-console" id="mouseConsole">
-<span>Hello</span> 
----
 <span id="mouseGreeting">...waiting for cursor...</span>
+---
 x: <span id="x">...</span>
 y: <span id="y">...</span>
     </pre>
@@ -176,7 +178,7 @@ y: <span id="y">...</span>
       });
 
       function greetMouse() {
-        document.getElementById("mouseGreeting").textContent = "You are at:";
+        document.getElementById("mouseGreeting").textContent = "Cursor position:";
         mouseDetected = true;
       }
 
@@ -203,6 +205,15 @@ y: <span id="y">...</span>
       const overlayParam = new URLSearchParams(window.location.search).get(
         "overlay",
       );
+
+      const demoParam = Boolean(new URLSearchParams(window.location.search).get(
+        "demo",
+      ));
+
+      if(demoParam) {
+        document.body.classList.add("demo");
+      }
+      
       let detailsVisible = overlayParam !== "off";
       if (!detailsVisible) {
         document.body.classList.add("hide-details");
