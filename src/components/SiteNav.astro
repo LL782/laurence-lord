@@ -1,8 +1,11 @@
 ---
+import type { FeatureFlagId } from "../lib/feature-flags";
+
 interface NavItem {
   href: string;
   label: string;
   match: (pathname: string) => boolean;
+  feature?: FeatureFlagId;
 }
 
 const pathname = Astro.url.pathname;
@@ -16,11 +19,13 @@ const navItems: NavItem[] = [
   {
     href: "/notes/",
     label: "Notes",
+    feature: "notes",
     match: (path) => path.startsWith("/notes"),
   },
   {
     href: "/labs/",
     label: "Labs",
+    feature: "labs",
     match: (path) => path.startsWith("/labs"),
   },
   {
@@ -35,10 +40,10 @@ const navItems: NavItem[] = [
   <a class="site-nav__brand" href="/">
     Laurence Lord
   </a>
-  <ul class="site-nav__list">
+  <ul class="site-nav__list" data-feature="main-nav" hidden>
     {
-      navItems.map(({ href, label, match }) => (
-        <li>
+      navItems.map(({ href, label, match, feature }) => (
+        <li {...(feature ? { "data-feature": feature, hidden: true } : {})}>
           <a
             class:list={["site-nav__link", { "is-active": match(pathname) }]}
             href={href}

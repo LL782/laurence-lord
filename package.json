@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "test": "node --test --experimental-strip-types src/lib/notes.test.ts",
+    "test": "node --test --experimental-strip-types src/lib/*.test.ts",
     "build": "pnpm test && astro check && astro build",
     "preview": "astro preview",
     "check": "astro check"

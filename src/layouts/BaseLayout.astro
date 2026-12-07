@@ -35,6 +35,10 @@ const {
     />
   </head>
   <body>
+    <script>
+      import { syncFeatureFlagsFromDocument } from "../lib/feature-flags";
+      syncFeatureFlagsFromDocument();
+    </script>
     <div class="site-shell">
       <aside class="site-sidebar">
         <SiteNav />
