@@ -459,7 +459,10 @@ pre > code {
   margin-bottom: 2rem;
 }
 
-.home-kicker,
+.home-header__title {
+  margin-top: 0;
+}
+
 .page-kicker {
   font-family: var(--font-mono);
   font-size: var(--gnome);

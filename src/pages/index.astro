@@ -8,8 +8,7 @@ import { siteLinks } from "../data/links";
 
 <BaseLayout isHome={true} editPath="/src/pages/index.astro">
   <header class="home-header">
-    <p class="home-kicker">Personal site</p>
-    <h1>{siteConfig.defaultTitle}</h1>
+    <h1 class="home-header__title">{siteConfig.defaultTitle}</h1>
     <h2>{siteConfig.headline}</h2>
   </header>
 
@@ -24,9 +23,10 @@ import { siteLinks } from "../data/links";
   <section class="home-intro">
     <h3>Art, software and systems</h3>
     <p>
-      <strong>Get out of your head!</strong> Organise your thoughts before your eyes.
-      Work with your hands and teeth to put ideas into practice. The shareable world
-      is the testing ground where they will grow, die and occasionaly be reborn.
+      <strong>Get out of your head!</strong> Organise your thoughts before your
+      eyes. Work with your hands and teeth to put ideas into practice. The
+      shareable world is the testing ground where they will grow, die and
+      occasionaly be reborn.
     </p>
     <p>
       My thinking spans multiple projects, disciplines and passions. I am always
@@ -63,40 +63,40 @@ import { siteLinks } from "../data/links";
 
     <ul class="link-list" data-links-simple>
       {siteLinks.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-            >
-              {link.title}
-            </a>
-          </li>
+        <li>
+          <a
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            {link.title}
+          </a>
+        </li>
       ))}
     </ul>
 
     <ul class="link-cards" data-links-rich data-feature="richLinks" hidden>
       {siteLinks.map((link) => (
-          <li class="link-card">
-            <a
-              class="link-card__anchor"
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-            >
-              <Image
-                class="link-card__image"
-                src={link.image}
-                alt={link.imageAlt}
-                widths={[320, 640, 960]}
-                sizes="(max-width: 700px) 100vw, 280px"
-              />
-              <span class="link-card__body">
-                <span class="link-card__title">{link.title}</span>
-                <span class="link-card__text">{link.body}</span>
-              </span>
-            </a>
-          </li>
+        <li class="link-card">
+          <a
+            class="link-card__anchor"
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            <Image
+              class="link-card__image"
+              src={link.image}
+              alt={link.imageAlt}
+              widths={[320, 640, 960]}
+              sizes="(max-width: 700px) 100vw, 280px"
+            />
+            <span class="link-card__body">
+              <span class="link-card__title">{link.title}</span>
+              <span class="link-card__text">{link.body}</span>
+            </span>
+          </a>
+        </li>
       ))}
     </ul>
   </section>
