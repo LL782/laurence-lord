@@ -68,6 +68,12 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Author display rules (e.g. .site-nav__list { display: flex }) otherwise
+   override the hidden attribute and leak gated UI. */
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--elf);
@@ -496,7 +502,11 @@ pre > code {
   padding: 0;
 }
 
-.home-index li + li,
+.home-section:has(> .home-index):not(:has(.home-index > li:not([hidden]))) {
+  display: none;
+}
+
+.home-index li:not([hidden]) + li:not([hidden]),
 .note-index__item + .note-index__item {
   border-top: 1px solid var(--muted);
 }

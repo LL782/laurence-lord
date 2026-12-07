@@ -120,7 +120,12 @@ const seoImage = image
   </article>
 
   {relatedNotes.length > 0 && (
-    <section class="related-notes" aria-labelledby="related-notes-heading">
+    <section
+      class="related-notes"
+      data-feature="notes"
+      hidden
+      aria-labelledby="related-notes-heading"
+    >
       <h2 class="section-label" id="related-notes-heading">
         Other notes
       </h2>
