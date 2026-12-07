@@ -61,19 +61,6 @@ import { siteLinks } from "../data/links";
   <section class="home-section" id="links">
     <h2 class="section-label">Links</h2>
 
-    {/* Default: simple list. Enable rich cards with ?richLinks */}
-    <script is:inline>
-      (() => {
-        const params = new URLSearchParams(window.location.search);
-        const value = params.get("richLinks");
-        const enabled =
-          params.has("richLinks") && value !== "0" && value !== "false";
-        if (enabled) {
-          document.documentElement.dataset.richLinks = "true";
-        }
-      })();
-    </script>
-
     <ul class="link-list" data-links-simple>
       {
         siteLinks.map((link) => (
@@ -90,7 +77,7 @@ import { siteLinks } from "../data/links";
       }
     </ul>
 
-    <ul class="link-cards" data-links-rich>
+    <ul class="link-cards" data-links-rich data-feature="richLinks" hidden>
       {
         siteLinks.map((link) => (
           <li class="link-card">
@@ -119,16 +106,8 @@ import { siteLinks } from "../data/links";
   </section>
 </BaseLayout>
 
-<style is:global>
-  [data-links-rich] {
+<style>
+  .home-section:has([data-links-rich]:not([hidden])) [data-links-simple] {
     display: none;
-  }
-
-  html[data-rich-links="true"] [data-links-simple] {
-    display: none;
-  }
-
-  html[data-rich-links="true"] [data-links-rich] {
-    display: grid;
   }
 </style>

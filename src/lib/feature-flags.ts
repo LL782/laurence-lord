@@ -1,4 +1,4 @@
-export const FEATURE_FLAGS = ["notes", "labs", "main-nav"] as const;
+export const FEATURE_FLAGS = ["notes", "labs", "main-nav", "richLinks"] as const;
 
 export type FeatureFlagId = (typeof FEATURE_FLAGS)[number];
 

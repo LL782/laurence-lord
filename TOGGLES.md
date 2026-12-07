@@ -6,9 +6,9 @@ work-in-progress UI without shipping it as the default.
 Because the site is statically built, toggles are applied in the browser from
 the query string (not at build time).
 
-Feature flags (`notes`, `labs`, `main-nav`) are defined in
+Feature flags (`notes`, `labs`, `main-nav`, `richLinks`) are defined in
 `src/lib/feature-flags.ts`. A value of `on` enables the flag; any other explicit
-value (for example `off`) disables it. All three default to off.
+value (for example `off`) disables it. All four default to off.
 
 Precedence is **URL explicit > session > default**. A param present in the
 query string always wins over `sessionStorage`. If the param is omitted, the
@@ -53,15 +53,9 @@ with `?main-nav=on&notes=on&labs=on`.
 
 **Default:** the homepage Links section is a simple text list.
 
-**Enable:** add `richLinks` to the query string (any value except `0` /
-`false`).
+**Enable:** `?richLinks=on`
 
-Examples:
-
-- `/?richLinks`
-- `/?richLinks=1#links`
-- `/#links?richLinks` — note: the hash must come after the query for the
-  param to be read; prefer `/?richLinks#links`
+**Disable (overrides session):** `?richLinks=off`
 
 When enabled, each link shows an image and a short body blurb instead of the
-plain list.
+plain list. The hash must come after the query: `/?richLinks=on#links`.
