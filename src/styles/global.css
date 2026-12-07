@@ -152,18 +152,35 @@ small,
   min-width: 0;
 }
 
-.site-nav__brand {
+a.site-nav__brand {
   display: block;
   font-size: var(--gnome);
   font-weight: 700;
   line-height: var(--gnome-lh);
   margin-bottom: 1rem;
+}
+
+a.site-nav__brand:link,
+a.site-nav__brand:visited {
   border-bottom: none;
 }
 
-.site-nav__brand:hover,
-.site-nav__brand:focus {
+.site-nav__mark {
+  display: block;
+  width: 4.5rem;
+  height: auto;
+  margin-bottom: 1rem;
+  margin-left: 10px;
+}
+
+a.site-nav__brand:hover,
+a.site-nav__brand:focus {
   color: var(--accent);
+  border-bottom: none;
+}
+
+a.site-nav__brand:active {
+  border-bottom: none;
 }
 
 .site-nav__list {
@@ -215,13 +232,13 @@ small,
 
 @media (min-width: 900px) {
   .site-shell {
-    grid-template-columns: 13rem 1fr;
+    grid-template-columns: 8rem 1fr;
   }
 
   .site-sidebar {
     border-bottom: none;
     border-right: 1px solid var(--muted);
-    padding: 2rem 1.5rem;
+    padding: 1.5rem;
     position: sticky;
     top: 0;
     align-self: start;
