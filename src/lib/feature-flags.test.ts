@@ -9,9 +9,11 @@ import {
   FEATURE_FLAG_STORAGE_KEY,
   FEATURE_FLAGS,
   applyFeatureFlags,
+  defaultFeatureFlags,
   parsePersistedFeatureFlags,
   resolveFeatureFlags,
   syncFeatureFlags,
+  type FeatureFlagState,
 } from "./feature-flags.ts";
 
 const srcRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,95 +44,115 @@ function flagElement(feature: string, hidden = true) {
   };
 }
 
-test("manifest lists notes, labs, and main-nav as the only flags", () => {
-  assert.deepEqual([...FEATURE_FLAGS], ["notes", "labs", "main-nav"]);
+function allFlags(overrides: Partial<FeatureFlagState> = {}): FeatureFlagState {
+  return { ...defaultFeatureFlags(), ...overrides };
+}
+
+test("manifest lists notes, labs, main-nav, and richLinks", () => {
+  assert.deepEqual([...FEATURE_FLAGS], [
+    "notes",
+    "labs",
+    "main-nav",
+    "richLinks",
+  ]);
   assert.equal(FEATURE_FLAG_ON, "on");
 });
 
 test("flags default to off when the query and session are empty", () => {
-  assert.deepEqual(resolveFeatureFlags(query(""), {}), {
-    notes: false,
-    labs: false,
-    "main-nav": false,
-  });
+  assert.deepEqual(resolveFeatureFlags(query(""), {}), allFlags());
 });
 
 test("a query value of on turns that flag on", () => {
-  const flags = resolveFeatureFlags(
-    query("notes=on&labs=on&main-nav=on"),
+  const resolved = resolveFeatureFlags(
+    query("notes=on&labs=on&main-nav=on&richLinks=on"),
     {},
   );
 
-  assert.deepEqual(flags, {
-    notes: true,
-    labs: true,
-    "main-nav": true,
-  });
+  assert.deepEqual(
+    resolved,
+    allFlags({
+      notes: true,
+      labs: true,
+      "main-nav": true,
+      richLinks: true,
+    }),
+  );
 });
 
 test("values other than on do not turn a flag on", () => {
-  const flags = resolveFeatureFlags(
-    query("notes=1&labs=true&main-nav=ON"),
+  const resolved = resolveFeatureFlags(
+    query("notes=1&labs=true&main-nav=ON&richLinks=1"),
     {},
   );
 
-  assert.equal(flags.notes, false);
-  assert.equal(flags.labs, false);
-  assert.equal(flags["main-nav"], false);
+  assert.equal(resolved.notes, false);
+  assert.equal(resolved.labs, false);
+  assert.equal(resolved["main-nav"], false);
+  assert.equal(resolved.richLinks, false);
 });
 
 test("a flag that is already on in the session stays on without a query", () => {
-  const flags = resolveFeatureFlags(query(""), {
+  const resolved = resolveFeatureFlags(query(""), {
     notes: true,
     labs: false,
     "main-nav": true,
+    richLinks: true,
   });
 
-  assert.equal(flags.notes, true);
-  assert.equal(flags.labs, false);
-  assert.equal(flags["main-nav"], true);
+  assert.equal(resolved.notes, true);
+  assert.equal(resolved.labs, false);
+  assert.equal(resolved["main-nav"], true);
+  assert.equal(resolved.richLinks, true);
 });
 
 test("query on combines with persisted flags rather than replacing them", () => {
-  const flags = resolveFeatureFlags(query("labs=on"), {
+  const resolved = resolveFeatureFlags(query("labs=on"), {
     notes: true,
+    richLinks: true,
   });
 
-  assert.equal(flags.notes, true);
-  assert.equal(flags.labs, true);
-  assert.equal(flags["main-nav"], false);
+  assert.equal(resolved.notes, true);
+  assert.equal(resolved.labs, true);
+  assert.equal(resolved["main-nav"], false);
+  assert.equal(resolved.richLinks, true);
 });
 
 test("an explicit URL value overrides a matching session flag", () => {
-  const flags = resolveFeatureFlags(query("notes=off"), {
+  const resolved = resolveFeatureFlags(query("notes=off&richLinks=off"), {
     notes: true,
     labs: true,
     "main-nav": true,
+    richLinks: true,
   });
 
-  assert.equal(flags.notes, false);
-  assert.equal(flags.labs, true);
-  assert.equal(flags["main-nav"], true);
+  assert.equal(resolved.notes, false);
+  assert.equal(resolved.labs, true);
+  assert.equal(resolved["main-nav"], true);
+  assert.equal(resolved.richLinks, false);
 });
 
 test("an explicit URL on overrides a session that is off", () => {
-  const flags = resolveFeatureFlags(query("notes=on"), {
+  const resolved = resolveFeatureFlags(query("notes=on&richLinks=on"), {
     notes: false,
     labs: true,
+    richLinks: false,
   });
 
-  assert.equal(flags.notes, true);
-  assert.equal(flags.labs, true);
+  assert.equal(resolved.notes, true);
+  assert.equal(resolved.labs, true);
+  assert.equal(resolved.richLinks, true);
 });
 
 test("omitting a param keeps the session value (URL explicit > session > default)", () => {
-  const flags = resolveFeatureFlags(query(""), {
+  const resolved = resolveFeatureFlags(query(""), {
     notes: true,
+    richLinks: true,
   });
 
-  assert.equal(flags.notes, true);
-  assert.equal(flags.labs, false);
-  assert.equal(flags["main-nav"], false);
+  assert.equal(resolved.notes, true);
+  assert.equal(resolved.labs, false);
+  assert.equal(resolved["main-nav"], false);
+  assert.equal(resolved.richLinks, true);
 });
 
 test("an explicit non-on value including empty string overrides session on", () => {
@@ -140,6 +162,10 @@ test("an explicit non-on value including empty string overrides session on", () 
   );
   assert.equal(
     resolveFeatureFlags(query("notes="), { notes: true }).notes,
+    false,
+  );
+  assert.equal(
+    resolveFeatureFlags(query("richLinks"), { richLinks: true }).richLinks,
     false,
   );
 });
@@ -160,16 +186,21 @@ test("applyFeatureFlags shows an element only when every listed flag is on", () 
   const labs = flagElement("labs");
   const nav = flagElement("main-nav");
   const notesInNav = flagElement("main-nav notes");
+  const rich = flagElement("richLinks");
 
-  applyFeatureFlags(
-    { notes: true, labs: false, "main-nav": true },
-    [notes, labs, nav, notesInNav],
-  );
+  applyFeatureFlags(allFlags({ notes: true, "main-nav": true, richLinks: true }), [
+    notes,
+    labs,
+    nav,
+    notesInNav,
+    rich,
+  ]);
 
   assert.equal(notes.hidden, false);
   assert.equal(labs.hidden, true);
   assert.equal(nav.hidden, false);
   assert.equal(notesInNav.hidden, false);
+  assert.equal(rich.hidden, false);
 });
 
 test("syncFeatureFlags persists resolved flags and applies them to elements", () => {
@@ -184,13 +215,9 @@ test("syncFeatureFlags persists resolved flags and applies them to elements", ()
 
   assert.equal(flags.notes, true);
   assert.equal(notes.hidden, false);
-  assert.equal(
-    storage.getItem(FEATURE_FLAG_STORAGE_KEY),
-    JSON.stringify({
-      notes: true,
-      labs: false,
-      "main-nav": false,
-    }),
+  assert.deepEqual(
+    JSON.parse(storage.getItem(FEATURE_FLAG_STORAGE_KEY) ?? "{}"),
+    allFlags({ notes: true }),
   );
 
   const later = flagElement("notes");
@@ -204,11 +231,7 @@ test("syncFeatureFlags persists resolved flags and applies them to elements", ()
 
 test("syncFeatureFlags writes an explicit URL off over a session on", () => {
   const storage = memoryStorage({
-    [FEATURE_FLAG_STORAGE_KEY]: JSON.stringify({
-      notes: true,
-      labs: false,
-      "main-nav": false,
-    }),
+    [FEATURE_FLAG_STORAGE_KEY]: JSON.stringify(allFlags({ notes: true })),
   });
   const notes = flagElement("notes", false);
 
@@ -275,6 +298,55 @@ test("homepage Explore gates Notes and Labs items", () => {
     src,
     /data-feature="notes"[\s\S]*Notes[\s\S]*data-feature="labs"[\s\S]*Labs/,
   );
+});
+
+test("homepage rich link cards are gated by the richLinks flag", () => {
+  const src = readFileSync(join(srcRoot, "pages/index.astro"), "utf8");
+
+  assert.match(src, /data-links-rich[^>]*data-feature="richLinks"/);
+  assert.match(src, /data-feature="richLinks"[^>]*hidden/);
+  assert.doesNotMatch(src, /dataset\.richLinks/);
+  assert.doesNotMatch(src, /data-rich-links/);
+  assert.match(
+    src,
+    /:has\(\[data-links-rich\]:not\(\[hidden\]\)\)[\s\S]*\[data-links-simple\]/,
+  );
+});
+
+test("syncFeatureFlags persists richLinks and lets an explicit URL override the session", () => {
+  const storage = memoryStorage();
+  const cards = flagElement("richLinks");
+
+  const enabled = syncFeatureFlags({
+    search: "?richLinks=on",
+    storage,
+    elements: [cards],
+  });
+
+  assert.equal(enabled.richLinks, true);
+  assert.equal(cards.hidden, false);
+  assert.equal(
+    JSON.parse(storage.getItem(FEATURE_FLAG_STORAGE_KEY) ?? "{}").richLinks,
+    true,
+  );
+
+  const stillOn = flagElement("richLinks");
+  syncFeatureFlags({
+    search: "",
+    storage,
+    elements: [stillOn],
+  });
+  assert.equal(stillOn.hidden, false);
+
+  const overridden = flagElement("richLinks", false);
+  const disabled = syncFeatureFlags({
+    search: "?richLinks=off",
+    storage,
+    elements: [overridden],
+  });
+
+  assert.equal(disabled.richLinks, false);
+  assert.equal(overridden.hidden, true);
 });
 
 test("note pages gate the Other notes section", () => {
