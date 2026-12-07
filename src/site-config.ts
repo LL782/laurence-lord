@@ -1,9 +1,9 @@
 export const siteConfig = {
   author: "Laurence Lord",
   defaultDescription:
-    "Laurence Lord is a product crafter working across art, software and systems. This website shares personal notes, lab experiments and key links.",
+    "Laurence Lord is a creative developer working across art, software and systems.",
   defaultTitle: "Laurence Lord",
-  headline: "Product Crafter",
+  headline: "Creative Developer",
   logo: "/logos/ll782-og.png",
   ogLanguage: "en_GB",
   siteLanguage: "en",
