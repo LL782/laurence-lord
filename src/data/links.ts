@@ -35,15 +35,8 @@ export const siteLinks: SiteLink[] = [
     href: "https://www.instagram.com/laurence_lord_art/",
     body: "Drawings, ink and visual experiments — art made by hand, shared as it forms.",
     image: instagramImage,
-    imageAlt: "Crop of black ink artwork with branches, flowers and masked faces",
-    external: true,
-  },
-  {
-    title: "DC5B",
-    href: "https://www.dc5b.com/",
-    body: "A personal business practice for turning creative ideas into money — and testing how that life is run.",
-    image: dc5bImage,
-    imageAlt: "Stylised poster artwork associated with the DC5B project",
+    imageAlt:
+      "Crop of black ink artwork with branches, flowers and masked faces",
     external: true,
   },
 ];
