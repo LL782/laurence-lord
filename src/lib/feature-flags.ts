@@ -61,7 +61,13 @@ export function resolveFeatureFlags(
 ): FeatureFlagState {
   const flags = defaultFeatureFlags();
   for (const id of FEATURE_FLAGS) {
-    flags[id] = query.get(id) === FEATURE_FLAG_ON || persisted[id] === true;
+    const value = query.get(id);
+    // Explicit query (including `off`) wins; omitted falls back to session, then default off.
+    if (value === null) {
+      flags[id] = persisted[id] === true;
+    } else {
+      flags[id] = value === FEATURE_FLAG_ON;
+    }
   }
   return flags;
 }

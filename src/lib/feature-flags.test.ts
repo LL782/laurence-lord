@@ -101,6 +101,49 @@ test("query on combines with persisted flags rather than replacing them", () => 
   assert.equal(flags["main-nav"], false);
 });
 
+test("an explicit URL value overrides a matching session flag", () => {
+  const flags = resolveFeatureFlags(query("notes=off"), {
+    notes: true,
+    labs: true,
+    "main-nav": true,
+  });
+
+  assert.equal(flags.notes, false);
+  assert.equal(flags.labs, true);
+  assert.equal(flags["main-nav"], true);
+});
+
+test("an explicit URL on overrides a session that is off", () => {
+  const flags = resolveFeatureFlags(query("notes=on"), {
+    notes: false,
+    labs: true,
+  });
+
+  assert.equal(flags.notes, true);
+  assert.equal(flags.labs, true);
+});
+
+test("omitting a param keeps the session value (URL explicit > session > default)", () => {
+  const flags = resolveFeatureFlags(query(""), {
+    notes: true,
+  });
+
+  assert.equal(flags.notes, true);
+  assert.equal(flags.labs, false);
+  assert.equal(flags["main-nav"], false);
+});
+
+test("an explicit non-on value including empty string overrides session on", () => {
+  assert.equal(
+    resolveFeatureFlags(query("notes=1"), { notes: true }).notes,
+    false,
+  );
+  assert.equal(
+    resolveFeatureFlags(query("notes="), { notes: true }).notes,
+    false,
+  );
+});
+
 test("parsePersistedFeatureFlags keeps only known flags set to true", () => {
   assert.deepEqual(parsePersistedFeatureFlags(null), {});
   assert.deepEqual(parsePersistedFeatureFlags("not-json"), {});
@@ -157,6 +200,38 @@ test("syncFeatureFlags persists resolved flags and applies them to elements", ()
     elements: [later],
   });
   assert.equal(later.hidden, false);
+});
+
+test("syncFeatureFlags writes an explicit URL off over a session on", () => {
+  const storage = memoryStorage({
+    [FEATURE_FLAG_STORAGE_KEY]: JSON.stringify({
+      notes: true,
+      labs: false,
+      "main-nav": false,
+    }),
+  });
+  const notes = flagElement("notes", false);
+
+  const flags = syncFeatureFlags({
+    search: "?notes=off",
+    storage,
+    elements: [notes],
+  });
+
+  assert.equal(flags.notes, false);
+  assert.equal(notes.hidden, true);
+  assert.equal(
+    JSON.parse(storage.getItem(FEATURE_FLAG_STORAGE_KEY) ?? "{}").notes,
+    false,
+  );
+
+  const later = flagElement("notes");
+  syncFeatureFlags({
+    search: "",
+    storage,
+    elements: [later],
+  });
+  assert.equal(later.hidden, true);
 });
 
 test("syncFeatureFlags still resolves from the query when storage is missing", () => {

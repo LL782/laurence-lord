@@ -7,9 +7,14 @@ Because the site is statically built, toggles are applied in the browser from
 the query string (not at build time).
 
 Feature flags (`notes`, `labs`, `main-nav`) are defined in
-`src/lib/feature-flags.ts`. A value of `on` enables the flag. All three default
-to off. Once enabled, a flag stays on for the rest of the tab session
-(`sessionStorage`), so a later page without the query still shows the area.
+`src/lib/feature-flags.ts`. A value of `on` enables the flag; any other explicit
+value (for example `off`) disables it. All three default to off.
+
+Precedence is **URL explicit > session > default**. A param present in the
+query string always wins over `sessionStorage`. If the param is omitted, the
+tab session value is used. Once resolved, the result is stored for the rest of
+the tab, so a later page without the query keeps that state until the session
+ends or another explicit param overrides it.
 
 Direct URLs to notes and labs pages still work when those flags are off; only
 discovery UI is hidden (site nav, homepage Explore, and the “Other notes”
@@ -22,11 +27,15 @@ and note pages do not show “Other notes”.
 
 **Enable:** `?notes=on`
 
+**Disable (overrides session):** `?notes=off`
+
 ## `labs`
 
 **Default:** Labs is absent from the site nav and the homepage Explore section.
 
 **Enable:** `?labs=on`
+
+**Disable (overrides session):** `?labs=off`
 
 ## `main-nav`
 
@@ -34,6 +43,8 @@ and note pages do not show “Other notes”.
 removed). The Laurence Lord logo/brand link stays.
 
 **Enable:** `?main-nav=on`
+
+**Disable (overrides session):** `?main-nav=off`
 
 Notes and Labs nav items still also need their own flags. Restore today’s nav
 with `?main-nav=on&notes=on&labs=on`.
