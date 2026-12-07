@@ -131,6 +131,21 @@ small,
   color: var(--detail);
 }
 
+@media (prefers-color-scheme: light) {
+  small,
+  .note-date,
+  .note-meta {
+    color: var(--charcoal);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  small,
+  .note-date,
+  .note-meta {
+    color: var(--cream);
+  }
+}
 .site-shell {
   display: grid;
   grid-template-columns: 1fr;
