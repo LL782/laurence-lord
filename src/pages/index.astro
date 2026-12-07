@@ -58,12 +58,11 @@ import { siteLinks } from "../data/links";
     </ul>
   </section>
 
-  <section class="home-section" id="links">
+  <section class="home-section">
     <h2 class="section-label">Links</h2>
 
     <ul class="link-list" data-links-simple>
-      {
-        siteLinks.map((link) => (
+      {siteLinks.map((link) => (
           <li>
             <a
               href={link.href}
@@ -73,13 +72,11 @@ import { siteLinks } from "../data/links";
               {link.title}
             </a>
           </li>
-        ))
-      }
+      ))}
     </ul>
 
     <ul class="link-cards" data-links-rich data-feature="richLinks" hidden>
-      {
-        siteLinks.map((link) => (
+      {siteLinks.map((link) => (
           <li class="link-card">
             <a
               class="link-card__anchor"
@@ -100,8 +97,7 @@ import { siteLinks } from "../data/links";
               </span>
             </a>
           </li>
-        ))
-      }
+      ))}
     </ul>
   </section>
 </BaseLayout>

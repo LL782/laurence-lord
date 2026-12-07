@@ -28,11 +28,6 @@ const navItems: NavItem[] = [
     feature: "labs",
     match: (path) => path.startsWith("/labs"),
   },
-  {
-    href: "/#links",
-    label: "Links",
-    match: () => false,
-  },
 ];
 ---
 
@@ -44,25 +39,20 @@ const navItems: NavItem[] = [
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        fill="currentColor"
-        d="M0 0H481V147H1047L626 1050H566V903H0Z"
-      />
+      <path fill="currentColor" d="M0 0H481V147H1047L626 1050H566V903H0Z" />
     </svg>
     Laurence Lord
   </a>
   <ul class="site-nav__list" data-feature="main-nav" hidden>
-    {
-      navItems.map(({ href, label, match, feature }) => (
-        <li {...(feature ? { "data-feature": feature, hidden: true } : {})}>
-          <a
-            class:list={["site-nav__link", { "is-active": match(pathname) }]}
-            href={href}
-          >
-            {label}
-          </a>
-        </li>
-      ))
-    }
+    {navItems.map(({ href, label, match, feature }) => (
+      <li {...(feature ? { "data-feature": feature, hidden: true } : {})}>
+        <a
+          class:list={["site-nav__link", { "is-active": match(pathname) }]}
+          href={href}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>
