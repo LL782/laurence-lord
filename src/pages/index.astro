@@ -1,9 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import heroImage from "../assets/crop-of-punk-storm.png";
 import { Image } from "astro:assets";
 import { siteConfig } from "../site-config";
 import { siteLinks } from "../data/links";
+
+import { getImage } from "astro:assets";
+import rawBackground from "../assets/LL782_illus_site_wide.png";
+import rawBackgroundNarrow from "../assets/LL782_illus_site-crop.png";
+
+const optimizedBackground = await getImage({
+  src: rawBackground,
+  format: "webp",
+  width: 1920,
+  quality: 10,
+});
+
+const optimizedBackgroundNarrow = await getImage({
+  src: rawBackgroundNarrow,
+  format: "webp",
+  width: 1800,
+  quality: 20,
+});
 ---
 
 <BaseLayout isHome={true} editPath="/src/pages/index.astro">
@@ -12,13 +29,10 @@ import { siteLinks } from "../data/links";
     <h2>{siteConfig.headline}</h2>
   </header>
 
-  <Image
+  <div
     class="home-hero-image"
-    src={heroImage}
-    alt="Closely cropped black ink artwork of branches, flowers and masked faces"
-    widths={[640, 960, 1280, 1600]}
-    sizes="(max-width: 900px) 100vw, 960px"
-  />
+    style={`--hero-image-wide: url(${optimizedBackground.src}); --hero-image-narrow: url(${optimizedBackgroundNarrow.src});`}
+  ></div>
 
   <section class="home-intro">
     <h3>Art, software and systems</h3>
@@ -26,7 +40,7 @@ import { siteLinks } from "../data/links";
       <strong>Get out of your head.</strong> Organise your thoughts before your
       eyes. Work with your hands and your mouth to put ideas into practice. The
       shareable world is the only testing ground where good ideas will grow,
-      live, die and occasionaly be reborn.
+      live, die and, occassionally, be reborn.
     </p>
     <p>
       My thinking spans multiple projects, disciplines and passions. I am always

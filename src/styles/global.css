@@ -368,10 +368,48 @@ pre > code {
 }
 
 .home-hero-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 21 / 9;
-  object-fit: cover;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.home-hero-image::after {
+  content: "";
+  border-style: double;
+  border-color: var(--cream);
+  position: absolute;
+}
+
+@media (min-width: 900px) {
+  .home-hero-image {
+    aspect-ratio: 3 / 1;
+    background-image: var(--hero-image-wide);
+    background-size: 960px;
+    background-position: 168px 0;
+  }
+
+  .home-hero-image::after {
+    border-width: 6px;
+    left: 2px;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+  }
+}
+
+@media (max-width: 899px) {
+  .home-hero-image {
+    aspect-ratio: 2 / 1;
+    background-image: var(--hero-image-narrow);
+    background-size: 100vw;
+  }
+
+  .home-hero-image::after {
+    border-width: 10px;
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+  }
 }
 
 .embed-frame {
